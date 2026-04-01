@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Patas & Vida - Cadastro Pet</title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+        <style>
+            /* Limita a tabela a 5 linhas como fizemos no tutor */
+            .table-container {
+                max-height: 250px;
+                overflow-y: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <div class="header-logo">
+                <img th:src="@{/images/logo.png}" alt="Logo Patas & Vida" class="logo-img">
+                <h1>Cadastro Pet</h1>
+            </div>
+
+            <form th:action="@{/pet/salvar}" th:object="${pet}" method="POST">
+                <div class="form-group">
+                    <label>Nome Pet:</label>
+                    <input type="text" th:field="*{nome}" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Peso (Kg):</label><input type="number" step="0.1" th:field="*{peso}"></div>
+                    <div class="form-group"><label>Raça:</label><input type="text" th:field="*{raca}"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group"><label>Vacina:</label><input type="text" th:field="*{vacina}"></div>
+                    <div class="form-group"><label>Vencimento Vacina:</label><input type="date" th:field="*{vencimentoVacina}"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group"><label>Vermífugo:</label><input type="text" th:field="*{vermifugo}"></div>
+                    <div class="form-group"><label>Vencimento Vermífugo:</label><input type="date" th:field="*{vencimentoVermifugo}"></div>
+                </div>
+
+                <div class="form-group"><label>Controle de Praga:</label><input type="text" th:field="*{controlePraga}"></div>
+
+                <div class="form-group">
+                    <label>Pesquisa Pet (nome):</label>
+                    <div class="search-controls" style="display: flex; gap: 10px;">
+                        <input type="text" name="nomePesquisa" th:value="${nomePesquisa}" placeholder="Nome para busca...">
+                        <button type="submit" th:formmethod="get" th:formaction="@{/pet}" formnovalidate class="btn btn-primary">Pesquisar Pet</button>
+                    </div>
+                </div>
+
+                <div class="form-group"><label>Observação:</label><textarea th:field="*{observacao}" rows="3"></textarea></div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Vacina</th><th>Peso</th><th>Controle Praga</th><th>Vermífugo</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="p : ${pets}">
+                                <td th:text="${p.vacina}">-</td>
+                                <td th:text="${p.peso + ' kg'}">-</td>
+                                <td th:text="${p.controlePraga}">-</td>
+                                <td th:text="${p.vermifugo}">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Enter</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href = '/pet'">Limpar</button>
+                    <a th:href="@{/menu}" class="btn btn-secondary">Voltar</a>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>

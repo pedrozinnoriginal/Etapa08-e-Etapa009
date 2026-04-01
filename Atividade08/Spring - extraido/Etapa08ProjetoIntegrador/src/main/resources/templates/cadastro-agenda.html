@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Patas & Vida - Agenda</title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+    <body>
+        <main class="container">
+            <div class="header-logo">
+                <img th:src="@{/images/logo.png}" alt="Logo Patas & Vida" class="logo-img">
+                <h1>Cadastro Agenda</h1>
+            </div>
+
+            <form th:action="@{/agenda/salvar}" th:object="${agenda}" method="POST">
+                <div class="form-group">
+                    <label>Nome do Pet:</label>
+                    <input type="text" th:field="*{nomePet}" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Dia da Consulta:</label>
+                        <input type="date" th:field="*{dataConsulta}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário:</label>
+                        <input type="time" th:field="*{horaConsulta}" required>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome do Pet</th>
+                                <th>Dia da Consulta</th>
+                                <th>Horário</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="a : ${agendas}">
+                                <td th:text="${a.nomePet}">-</td>
+                                <td th:text="${a.dataConsulta}">-</td>
+                                <td th:text="${a.horaConsulta}">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Enter</button>
+                    <button type="reset" class="btn btn-secondary">Limpar</button>
+                    <a th:href="@{/menu}" class="btn btn-secondary">Voltar</a>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>

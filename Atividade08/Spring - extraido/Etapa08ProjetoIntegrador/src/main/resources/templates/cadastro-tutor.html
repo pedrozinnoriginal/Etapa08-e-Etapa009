@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Patas & Vida - Cadastro Tutor</title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+        <style>
+            .table-container {
+                max-height: 250px; /* Aproximadamente 5 linhas */
+                overflow-y: auto;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            thead th {
+                position: sticky;
+                top: 0;
+                background: #eee;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <div class="header-logo">
+                <img th:src="@{/images/logo.png}" alt="Logo Patas & Vida" class="logo-img">
+                <h1>Cadastro Tutor</h1>
+            </div>
+
+            <form th:action="@{/tutor/salvar}" th:object="${tutor}" method="POST">
+                <div class="form-group">
+                    <label>Nome do Tutor:</label>
+                    <input type="text" th:field="*{nomeTutor}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome do Pet:</label>
+                    <input type="text" th:field="*{nomePet}">
+                </div>
+
+                <div class="form-group">
+                    <label>CPF:</label>
+                    <input type="text" th:field="*{cpf}" required maxlength="14" placeholder="000.000.000-00">
+                </div>
+
+                <div class="form-group"><label>Endereço:</label><input type="text" th:field="*{endereco}"></div>
+                <div class="form-group"><label>Bairro:</label><input type="text" th:field="*{bairro}"></div>
+
+                <div class="form-row">
+                    <div class="form-group"><label>Cidade:</label><input type="text" th:field="*{cidade}"></div>
+                    <div class="form-group"><label>Estado:</label><input type="text" th:field="*{estado}"></div>
+                    <div class="form-group"><label>CEP:</label><input type="text" th:field="*{cep}"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group"><label>Telefone:</label><input type="text" th:field="*{telefone}"></div>
+                    <div class="form-group"><label>E-mail:</label><input type="email" th:field="*{email}"></div>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <button type="button" class="btn btn-clean" onclick="window.location.href = '/tutor'">Limpar Dados</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Consultar Tutor (nome):</label>
+                    <div class="search-controls" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="text" name="nomePesquisa" th:value="${nomePesquisa}" placeholder="Digite o nome para consultar..." class="form-control">
+                        <button type="submit" th:formmethod="get" th:formaction="@{/tutor}" formnovalidate class="btn btn-primary">Consultar Dados</button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">Enter (Salvar)</button>
+                    <a th:href="@{/menu}" class="btn btn-secondary">Voltar</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Nome Tutor</th><th>Nome Pet</th><th>Telefone</th><th>Cidade</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${tutores}">
+                                <td th:text="${t.nomeTutor}">-</td>
+                                <td th:text="${t.nomePet}">-</td>
+                                <td th:text="${t.telefone}">-</td>
+                                <td th:text="${t.cidade}">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>

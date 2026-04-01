@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patas & Vida - Menu Principal</title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+    <body>
+
+        <main class="container">
+            <h1>Bem-vindo, <span sec:authentication="name">Usuário</span>!</h1>
+            <h2>Menu de Opções</h2>
+
+            <div class="button-group" style="flex-direction: column; gap: 15px;">
+
+                <a th:href="@{/pet}" class="btn btn-primary" style="text-decoration: none; display: block;">Cadastro de Pet</a>
+
+                <a th:href="@{/agenda}" class="btn btn-primary" style="text-decoration: none; display: block;">Cadastro Agenda</a>
+
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/tutor}" class="btn btn-primary" style="text-decoration: none; display: block;">Cadastro de Tutor</a>
+
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+
+                <form th:action="@{/logout}" method="POST">
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">Sair do Sistema</button>
+                </form>
+
+            </div>
+        </main>
+
+    </body>
+</html>
